@@ -70,7 +70,7 @@ def build() -> None:
             "clusterTerms": (navigator.F.clusterterms.v(node) or "").split() if "clusterterms" in navigator.node_features else [],
             "edges": edges,
         }
-        for lemma in set(book_verses[node]["keywords"]):
+        for lemma in sorted(set(book_verses[node]["keywords"])):
             keyword_index.setdefault(lemma, []).append(node)
     if current_book is not None:
         write_json(OUTPUT / f"data/books/{current_book}.json", book_verses)
