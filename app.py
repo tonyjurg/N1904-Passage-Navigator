@@ -78,6 +78,11 @@ class Navigator:
         self.F, self.L, self.T, self.E = self.api.F, self.api.L, self.api.T, self.api.E
         self.verses = tuple(self.F.otype.s("verse"))
         self.verse_position = {v: i for i, v in enumerate(self.verses)}
+        self.keyword_index = defaultdict(list)
+        if "keywords" in self.node_features:
+            for verse in self.verses:
+                for lemma in set((self.F.keywords.v(verse) or "").split()):
+                    self.keyword_index[lemma].append(verse)
         self.books = []
         self.book_nodes = {}
         self.first_verse = {}
@@ -148,6 +153,25 @@ class Navigator:
         payload["previous"] = self.ref(self.verses[pos - 1]) if pos else None
         payload["next"] = self.ref(self.verses[pos + 1]) if pos + 1 < len(self.verses) else None
         return payload
+
+    def keyword_links(self, node: int, lemma: str, offset: int = 0, limit: int = 24) -> dict:
+        source_keywords = set((self.F.keywords.v(node) or "").split()) if "keywords" in self.node_features else set()
+        if lemma not in source_keywords:
+            raise ValueError("This lemma is not a keyword in the selected verse")
+        candidates = []
+        for other in self.keyword_index[lemma]:
+            if other != node:
+                shared = sorted(source_keywords & set((self.F.keywords.v(other) or "").split()))
+                candidates.append((other, shared))
+        candidates.sort(key=lambda item: (-len(item[1]), self.verse_position[item[0]]))
+        results = []
+        for other, shared in candidates[offset:offset + limit]:
+            tokens = self.tokens(other)
+            results.append({"ref": self.ref(other),
+                            "greek": "".join(token["greek"] + token["trailer"] for token in tokens).strip(),
+                            "bsb": self.F.bsbtext.v(other) if self.bsb_feature else None,
+                            "sharedKeywords": shared})
+        return {"lemma": lemma, "total": len(candidates), "offset": offset, "results": results}
 
     def _clause_links(self, verse: int) -> dict[int, int]:
         links = {}
@@ -251,6 +275,11 @@ def handler_for(navigator: Navigator):
                     payload = navigator.metadata()
                 elif parsed.path == "/api/verse":
                     payload = navigator.verse(navigator.resolve(query), min(max(int(query.get("span", ["1"])[0]), 1), 5))
+                elif parsed.path == "/api/keywords":
+                    payload = navigator.keyword_links(
+                        navigator.resolve(query), query.get("lemma", [""])[0],
+                        min(max(int(query.get("offset", ["0"])[0]), 0), len(navigator.verses)),
+                        min(max(int(query.get("limit", ["24"])[0]), 1), 100))
                 elif parsed.path == "/api/related":
                     node = navigator.resolve(query)
                     selected = query.get("features", ["simlex"])[0].split(",")

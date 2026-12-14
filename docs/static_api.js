@@ -7,6 +7,8 @@
     return response.json();
   };
   const metaPromise = getJson('data/meta.json');
+  let keywordIndexPromise;
+  const keywordIndex = () => keywordIndexPromise ||= getJson('data/keywords.json');
   const indexPromise = getJson('data/index.json').then(verses => {
     const byNode = new Map(verses.map((entry, pos) => [entry.ref.node, {entry, pos}]));
     const byRef = new Map(verses.map(entry => [`${entry.ref.book}:${entry.ref.chapter}:${entry.ref.verse}`, entry]));
@@ -46,6 +48,30 @@
     return {ref: source.ref, entries,
       previous: start ? index.verses[start - 1].ref : null,
       next: start + 1 < index.verses.length ? index.verses[start + 1].ref : null};
+  };
+  const keywordLinks = async (query, index) => {
+    const source = resolve(query, index);
+    const lemma = query.get('lemma') || '';
+    const book = await bookData(source.ref.book);
+    const sourceKeywords = new Set(book[source.ref.node].keywords || []);
+    if (!sourceKeywords.has(lemma)) throw Error('This lemma is not a keyword in the selected verse');
+    const inverted = await keywordIndex();
+    const candidates = (inverted[lemma] || []).filter(node => node !== source.ref.node);
+    const sharedCount = new Map(candidates.map(node => [node, 0]));
+    for (const word of sourceKeywords) {
+      for (const node of inverted[word] || []) {
+        if (sharedCount.has(node)) sharedCount.set(node, sharedCount.get(node) + 1);
+      }
+    }
+    candidates.sort((a, b) => sharedCount.get(b) - sharedCount.get(a) || index.byNode.get(a).pos - index.byNode.get(b).pos);
+    const offset = Math.min(Math.max(Number(query.get('offset') || 0), 0), index.verses.length);
+    const limit = Math.min(Math.max(Number(query.get('limit') || 24), 1), 100);
+    const results = candidates.slice(offset, offset + limit).map(node => {
+      const target = index.byNode.get(node).entry;
+      return {ref: target.ref, greek: target.greek, bsb: target.bsb,
+        sharedKeywords: [...sourceKeywords].filter(word => (inverted[word] || []).includes(node)).sort()};
+    });
+    return {lemma, total: candidates.length, offset, results};
   };
   const related = async (query, index, meta) => {
     const source = resolve(query, index);
@@ -91,6 +117,7 @@
     if (url.pathname === '/api/meta') return metaPromise;
     const index = await indexPromise;
     if (url.pathname === '/api/verse') return verse(query, index);
+    if (url.pathname === '/api/keywords') return keywordLinks(query, index);
     const meta = await metaPromise;
     if (url.pathname === '/api/related') return related(query, index, meta);
     if (url.pathname === '/api/books') return {links: meta.bookLinksByBook[query.get('book') || 'Matthew'] || []};

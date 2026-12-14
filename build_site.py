@@ -38,6 +38,7 @@ def build() -> None:
     write_json(OUTPUT / "data/meta.json", metadata)
 
     index = []
+    keyword_index = {}
     current_book = None
     book_verses = {}
     names = [name for name in VERSE_EDGES if name in navigator.available]
@@ -66,9 +67,12 @@ def build() -> None:
             "clusterTerms": (navigator.F.clusterterms.v(node) or "").split() if "clusterterms" in navigator.node_features else [],
             "edges": edges,
         }
+        for lemma in set(book_verses[node]["keywords"]):
+            keyword_index.setdefault(lemma, []).append(node)
     if current_book is not None:
         write_json(OUTPUT / f"data/books/{current_book}.json", book_verses)
     write_json(OUTPUT / "data/index.json", index)
+    write_json(OUTPUT / "data/keywords.json", keyword_index)
     print(f"Wrote {len(index)} verses in {len(navigator.books)} books to {OUTPUT}")
 
 
