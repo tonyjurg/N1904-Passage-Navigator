@@ -1,0 +1,40 @@
+# N1904 Passage Navigator
+
+A local web app for exploring similarities across the Nestle 1904 Greek New Testament. Select one or more similarity types, change their weights, and follow related verses or books. The current passage shows Greek text with word glosses and the Berean Standard Bible (BSB) translation. [How it works](about.html) explains the connections and scores.
+
+## Run
+
+Python 3.10 or later is required. From the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open <http://127.0.0.1:8765/>. The required Text-Fabric files are included in `tf/1.0.0`, so the app does not need another repository or a network connection at runtime. It copies them to the ignored `.cache/` directory to let Text-Fabric build its local index. The first launch may take a little longer.
+
+Change the listening address or port with `--host` and `--port`. To use another compatible N1904 or edge dataset, set `N1904_TF_DIR` or `N1904_EDGE_DIR` to the corresponding `tf/1.0.0` directory before launching.
+
+## Included data
+
+Only the Text-Fabric files the app reads are bundled:
+
+| Source | Files | Use |
+|---|---|---|
+| [CenterBLC/N1904](https://github.com/CenterBLC/N1904) v1.0.0 | `otype`, `oslots`, `otext`, `book`, `chapter`, `verse`, `text`, `trailer`, `gloss`, `lemma` | Verse structure, Greek words, glosses, lemmas |
+| [Related-passage edge features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `simlex`, `rarelemma`, `sharedphrase`, `simdomain`, `simwindow`, `bestcross`, `simbook` | Similarity links and scores |
+| [Berean Standard Bible](https://berean.bible/) | `bsbtext` | English verse translation |
+
+The BSB feature maps 7,940 of 7,944 N1904 verse nodes. The four unmatched references are `Mark 16:99`, `John 5:4`, `III_John 1:15`, and `Revelation 12:18`. The app shows a missing-text message for these rather than attaching a different verse. To rebuild the BSB feature from the publisher's plain-text download, run `python build_bsb_feature.py --refresh`.
+
+The bundled `otext.tf` omits text-format declarations for features the app does not load; its section mapping remains unchanged. The N1904 files are redistributed under the upstream [MIT license](LICENSES/N1904-MIT.md). The similarity edges and app code follow [CC BY 4.0](LICENSE.md); the edge files also carry their own attribution headers. The [Berean Bible terms](https://berean.bible/terms.htm) dedicate the BSB text to the public domain, and the app displays the requested publisher attribution.
+
+## Navigation
+
+- Pick a book, chapter, and verse or use Previous/Next.
+- Select any combination of available verse features. **Any** ranks the union of their links; **All** requires every selected feature to link the two passages.
+- Each score is scaled to its strongest link from the current verse before the chosen weights are applied. The result badges show the original feature values.
+- `simwindow` opens a five-verse passage. The book panel uses `simbook` and opens the first verse of another book.
+- N1904 word glosses sit beneath Greek words. The separate BSB line is the verse translation.
+
+The features are sparse and thresholded. A verse with no results under **All** may still have links under **Any**. If an optional feature file such as `clausepar.tf` is supplied, the app detects it and adds it to the controls.
