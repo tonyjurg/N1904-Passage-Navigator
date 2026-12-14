@@ -17,7 +17,7 @@ Change the listening address or port with `--host` and `--port`. To use another 
 
 ## GitHub Pages
 
-The [published navigator](https://tonyjurg.github.io/N1904-Passage-Navigator/) is a static export in `docs/`. It uses the same Greek text, glosses, BSB translation, and similarity scores as the local app. GitHub Pages serves the files; the browser combines selected edge scores and follows links without a Python server.
+The [published navigator](https://tonyjurg.github.io/N1904-Passage-Navigator/) is a static export in `docs/`. It uses the same Greek text, glosses, BSB translation, verse keywords, cluster terms, and similarity scores as the local app. GitHub Pages serves the files; the browser combines selected edge scores and follows links without a Python server.
 
 After changing the app or Text-Fabric data, rebuild and commit the export:
 
@@ -35,6 +35,7 @@ Only the Text-Fabric files the app reads are bundled:
 |---|---|---|
 | [CenterBLC/N1904](https://github.com/CenterBLC/N1904) v1.0.0 | `otype`, `oslots`, `otext`, `book`, `chapter`, `verse`, `text`, `trailer`, `gloss`, `lemma` | Verse structure, Greek words, glosses, lemmas |
 | [Related-passage edge features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `simlex`, `rarelemma`, `sharedphrase`, `simdomain`, `simwindow`, `bestcross`, `simbook` | Similarity links and scores |
+| [Verse and cluster features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `keywords`, `clusterterms` | Key lemmas in each verse and characteristic lemmas of its cluster |
 | [Berean Standard Bible](https://berean.bible/) | `bsbtext` | English verse translation |
 
 The BSB feature maps 7,940 of 7,944 N1904 verse nodes. The four unmatched references are `Mark 16:99`, `John 5:4`, `III_John 1:15`, and `Revelation 12:18`. The app shows a missing-text message for these rather than attaching a different verse. To rebuild the BSB feature from the publisher's plain-text download, run `python build_bsb_feature.py --refresh`.
@@ -48,5 +49,6 @@ The bundled `otext.tf` omits text-format declarations for features the app does 
 - Each score is scaled to its strongest link from the current verse before the chosen weights are applied. The result badges show the original feature values.
 - `simwindow` opens a five-verse passage. The book panel uses `simbook` and opens the first verse of another book.
 - N1904 word glosses sit beneath Greek words. The separate BSB line is the verse translation.
+- Greek words whose lemma is in `keywords` have a light dotted underline. `clusterterms` appears in a muted line beneath the translation when available.
 
 The features are sparse and thresholded. A verse with no results under **All** may still have links under **Any**. If an optional feature file such as `clausepar.tf` is supplied, the app detects it and adds it to the controls.

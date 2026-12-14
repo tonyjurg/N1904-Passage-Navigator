@@ -21,6 +21,7 @@ EDGE_DEFAULT = HERE / "tf/1.0.0"
 BSB_FEATURE = HERE / "tf/1.0.0/bsbtext.tf"
 CORE_FILES = ("otype", "oslots", "otext", "book", "chapter", "verse", "text", "trailer", "gloss", "lemma")
 VERSE_EDGES = ("simlex", "rarelemma", "sharedphrase", "simdomain", "simwindow", "bestcross", "clausepar")
+NODE_FEATURES = ("keywords", "clusterterms")
 EDGE_LABELS = {
     "simlex": ("Shared vocabulary", "Similar verse lemma TF-IDF vectors"),
     "rarelemma": ("Rare lemmas", "Shared uncommon Greek lemmas"),
@@ -32,7 +33,7 @@ EDGE_LABELS = {
 }
 
 
-def stage_files(core: Path, edges: Path, cache: Path) -> list[str]:
+def stage_files(core: Path, edges: Path, cache: Path) -> tuple[list[str], list[str]]:
     """Copy the small set of needed features to a writable TF location."""
     if not core.is_dir():
         raise FileNotFoundError(f"N1904 corpus not found: {core}")
@@ -43,9 +44,10 @@ def stage_files(core: Path, edges: Path, cache: Path) -> list[str]:
         raise FileNotFoundError(f"N1904 corpus is missing: {', '.join(missing)}")
     cache.mkdir(parents=True, exist_ok=True)
     available = [name for name in VERSE_EDGES + ("simbook",) if (edges / f"{name}.tf").is_file()]
+    node_features = [name for name in NODE_FEATURES if (edges / f"{name}.tf").is_file()]
     if not available:
         raise FileNotFoundError(f"No related-passage edge features found in {edges}")
-    for name in CORE_FILES + tuple(available):
+    for name in CORE_FILES + tuple(available) + tuple(node_features):
         source = (core if name in CORE_FILES else edges) / f"{name}.tf"
         target = cache / source.name
         if not target.exists() or source.stat().st_size != target.stat().st_size or source.stat().st_mtime_ns != target.stat().st_mtime_ns:
@@ -54,7 +56,7 @@ def stage_files(core: Path, edges: Path, cache: Path) -> list[str]:
         target = cache / BSB_FEATURE.name
         if not target.exists() or BSB_FEATURE.stat().st_size != target.stat().st_size or BSB_FEATURE.stat().st_mtime_ns != target.stat().st_mtime_ns:
             shutil.copy2(BSB_FEATURE, target)
-    return available
+    return available, node_features
 
 
 def reference_book_name(book: str) -> str:
@@ -66,10 +68,10 @@ def reference_book_name(book: str) -> str:
 
 class Navigator:
     def __init__(self, core: Path, edges: Path, cache: Path):
-        self.available = stage_files(core, edges, cache)
+        self.available, self.node_features = stage_files(core, edges, cache)
         self.bsb_feature = (cache / "bsbtext.tf").is_file()
         tf = Fabric(locations=str(cache), silent="deep")
-        names = " ".join(CORE_FILES + tuple(self.available) + (("bsbtext",) if self.bsb_feature else ()))
+        names = " ".join(CORE_FILES + tuple(self.available) + tuple(self.node_features) + (("bsbtext",) if self.bsb_feature else ()))
         self.api = tf.load(names, silent="deep")
         if not self.api:
             raise RuntimeError("Text-Fabric could not load the N1904 corpus")
@@ -130,7 +132,9 @@ class Navigator:
             tokens = self.tokens(other)
             entries.append({"ref": other_ref, "tokens": tokens,
                             "greek": "".join(t["greek"] + t["trailer"] for t in tokens).strip(),
-                            "gloss": " ".join(t["gloss"] for t in tokens if t["gloss"])})
+                            "gloss": " ".join(t["gloss"] for t in tokens if t["gloss"]),
+                            "keywords": (self.F.keywords.v(other) or "").split() if "keywords" in self.node_features else [],
+                            "clusterTerms": (self.F.clusterterms.v(other) or "").split() if "clusterterms" in self.node_features else []})
         return {"ref": reference, "entries": entries}
 
     def verse(self, node: int, span: int = 1) -> dict:

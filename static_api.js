@@ -39,6 +39,7 @@
       if (summary.ref.book !== source.ref.book) break;
       entries.push({
         ref: summary.ref, tokens: book[summary.ref.node].tokens, greek: summary.greek,
+        keywords: book[summary.ref.node].keywords || [], clusterTerms: book[summary.ref.node].clusterTerms || [],
         english: {edition: 'BSB', text: summary.bsb, error: summary.bsb ? null : 'No BSB text for this verse'}
       });
     }

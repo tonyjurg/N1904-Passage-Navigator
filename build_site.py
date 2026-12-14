@@ -60,7 +60,12 @@ def build() -> None:
                         links[other] = max(links.get(other, 0), raw)
             if links:
                 edges[name] = links
-        book_verses[node] = {"tokens": tokens, "edges": edges}
+        book_verses[node] = {
+            "tokens": tokens,
+            "keywords": (navigator.F.keywords.v(node) or "").split() if "keywords" in navigator.node_features else [],
+            "clusterTerms": (navigator.F.clusterterms.v(node) or "").split() if "clusterterms" in navigator.node_features else [],
+            "edges": edges,
+        }
     if current_book is not None:
         write_json(OUTPUT / f"data/books/{current_book}.json", book_verses)
     write_json(OUTPUT / "data/index.json", index)
