@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 
 from app import CORE_DEFAULT, EDGE_DEFAULT, HERE, VERSE_EDGES, Navigator
@@ -26,11 +27,13 @@ def build() -> None:
         raise ValueError("index.html changed; update the static site conversion")
     html = html.replace(api_source, "const api = window.staticApi;")
     html = html.replace('href="/about"', 'href="about.html"')
-    html = html.replace("  <script>\n", '  <script src="static_api.js"></script>\n  <script>\n', 1)
+    api_bytes = (HERE / "static_api.js").read_bytes()
+    api_version = hashlib.sha256(api_bytes).hexdigest()[:12]
+    html = html.replace("  <script>\n", f'  <script src="static_api.js?v={api_version}"></script>\n  <script>\n', 1)
     (OUTPUT / "index.html").write_text(html, encoding="utf-8")
     about = (HERE / "about.html").read_text(encoding="utf-8").replace('href="/"', 'href="./"')
     (OUTPUT / "about.html").write_text(about, encoding="utf-8")
-    (OUTPUT / "static_api.js").write_bytes((HERE / "static_api.js").read_bytes())
+    (OUTPUT / "static_api.js").write_bytes(api_bytes)
     (OUTPUT / ".nojekyll").touch()
 
     metadata = navigator.metadata()
