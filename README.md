@@ -15,6 +15,18 @@ Open <http://127.0.0.1:8765/>. The required Text-Fabric files are included in `t
 
 Change the listening address or port with `--host` and `--port`. To use another compatible N1904 or edge dataset, set `N1904_TF_DIR` or `N1904_EDGE_DIR` to the corresponding `tf/1.0.0` directory before launching.
 
+## GitHub Pages
+
+The [published navigator](https://tonyjurg.github.io/N1904-Passage-Navigator/) is a static export in `docs/`. It uses the same Greek text, glosses, BSB translation, and similarity scores as the local app. GitHub Pages serves the files; the browser combines selected edge scores and follows links without a Python server.
+
+After changing the app or Text-Fabric data, rebuild and commit the export:
+
+```powershell
+python build_site.py
+```
+
+The exporter writes the page, explanation, a verse index, and one data file per book to `docs/`. The repository's Pages publishing source is `main` → `/docs`.
+
 ## Included data
 
 Only the Text-Fabric files the app reads are bundled:
