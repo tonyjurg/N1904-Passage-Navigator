@@ -24,7 +24,7 @@ VERSE_EDGES = ("simlex", "simw2v", "rarelemma", "sharedphrase", "simdomain", "si
 NODE_FEATURES = ("keywords", "clusterterms")
 EDGE_LABELS = {
     "simlex": ("Shared vocabulary", "Similar verse lemma TF-IDF vectors"),
-    "simw2v": ("Greek Word2Vec", "Similar Greek-lemma context vectors (experimental; no Louw-Nida blend)"),
+    "simw2v": ("Greek Word2Vec", "Similar Greek-lemma context vectors (experimental)"),
     "rarelemma": ("Rare lemmas", "Shared uncommon Greek lemmas"),
     "sharedphrase": ("Shared phrases", "Shared ordered lemma sequences"),
     "simdomain": ("Meaning domains", "Similar Louw-Nida semantic domains"),
