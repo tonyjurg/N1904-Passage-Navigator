@@ -1,6 +1,6 @@
 # N1904 Passage Navigator
 
-A local web app for exploring similarities across the Nestle 1904 Greek New Testament. Select one or more similarity types, change their weights, and follow related verses or books. The current passage shows Greek text with word glosses and the Berean Standard Bible (BSB) translation. [How it works](about.html) explains the connections and scores.
+This is an **experimental** local web app intended to explore similarities across the Nestle 1904 Greek New Testament. Select one or more similarity types, change their weights, and follow related verses or books. The current passage shows Greek text with word glosses and the Berean Standard Bible (BSB) translation. [How it works](about.html) explains the connections and scores.
 
 ## Run
 
