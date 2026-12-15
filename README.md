@@ -34,7 +34,7 @@ Only the Text-Fabric files the app reads are bundled:
 | Source | Files | Use |
 |---|---|---|
 | [CenterBLC/N1904](https://github.com/CenterBLC/N1904) v1.0.0 | `otype`, `oslots`, `otext`, `book`, `chapter`, `verse`, `text`, `trailer`, `gloss`, `lemma` | Verse structure, Greek words, glosses, lemmas |
-| [Related-passage edge features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `simlex`, `rarelemma`, `sharedphrase`, `simdomain`, `simwindow`, `bestcross`, `simbook` | Similarity links and scores |
+| [Related-passage edge features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `simlex`, `simw2v`, `rarelemma`, `sharedphrase`, `simdomain`, `simwindow`, `bestcross`, `simbook` | Similarity links and scores; `simw2v` is pure Greek-lemma Word2Vec and experimental |
 | [Verse and cluster features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `keywords`, `clusterterms` | Key lemmas in each verse and characteristic lemmas of its cluster |
 | [Berean Standard Bible](https://berean.bible/) | `bsbtext` | English verse translation |
 
@@ -46,6 +46,7 @@ The bundled `otext.tf` omits text-format declarations for features the app does 
 
 - Pick a book, chapter, and verse or use Previous/Next.
 - Select any combination of available verse features. **Any** ranks the union of their links; **All** requires every selected feature to link the two passages.
+- **Greek Word2Vec** selects the pure, experimental Greek-lemma embedding links. It can be combined with **Meaning domains** when you want Louw–Nida to influence the ranking separately.
 - Each score is scaled to its strongest link from the current verse before the chosen weights are applied. The result badges show the original feature values.
 - `simwindow` opens a five-verse passage. The book panel uses `simbook` and opens the first verse of another book.
 - N1904 word glosses sit beneath Greek words. The separate BSB line is the verse translation.

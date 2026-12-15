@@ -20,10 +20,11 @@ CORE_DEFAULT = HERE / "tf/1.0.0"
 EDGE_DEFAULT = HERE / "tf/1.0.0"
 BSB_FEATURE = HERE / "tf/1.0.0/bsbtext.tf"
 CORE_FILES = ("otype", "oslots", "otext", "book", "chapter", "verse", "text", "trailer", "gloss", "lemma")
-VERSE_EDGES = ("simlex", "rarelemma", "sharedphrase", "simdomain", "simwindow", "bestcross", "clausepar")
+VERSE_EDGES = ("simlex", "simw2v", "rarelemma", "sharedphrase", "simdomain", "simwindow", "bestcross", "clausepar")
 NODE_FEATURES = ("keywords", "clusterterms")
 EDGE_LABELS = {
     "simlex": ("Shared vocabulary", "Similar verse lemma TF-IDF vectors"),
+    "simw2v": ("Greek Word2Vec", "Similar Greek-lemma context vectors (experimental; no Louw-Nida blend)"),
     "rarelemma": ("Rare lemmas", "Shared uncommon Greek lemmas"),
     "sharedphrase": ("Shared phrases", "Shared ordered lemma sequences"),
     "simdomain": ("Meaning domains", "Similar Louw-Nida semantic domains"),
