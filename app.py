@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 CORE_DEFAULT = HERE / "tf/1.0.0"
 EDGE_DEFAULT = HERE / "tf/1.0.0"
 BSB_FEATURE = HERE / "tf/1.0.0/bsbtext.tf"
-CORE_FILES = ("otype", "oslots", "otext", "book", "chapter", "verse", "text", "trailer", "gloss", "lemma")
+CORE_FILES = ("otype", "oslots", "otext", "book", "chapter", "verse", "text", "trailer", "gloss", "lemma", "morph")
 VERSE_EDGES = ("simlex", "simw2v", "rarelemma", "sharedphrase", "simdomain", "simwindow", "bestcross", "clausepar")
 NODE_FEATURES = ("keywords", "clusterterms")
 EDGE_LABELS = {
@@ -123,6 +123,7 @@ class Navigator:
                 "greek": greek,
                 "gloss": self.F.gloss.v(word) or "",
                 "lemma": self.F.lemma.v(word) or "",
+                "morph": self.F.morph.v(word) or "",
                 "trailer": self.F.trailer.v(word) or " ",
             })
         return result

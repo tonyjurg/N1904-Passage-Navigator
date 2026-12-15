@@ -35,7 +35,7 @@ Only the Text-Fabric files the app reads are bundled:
 
 | Source | Files | Use |
 |---|---|---|
-| [CenterBLC/N1904](https://github.com/CenterBLC/N1904) v1.0.0 | `otype`, `oslots`, `otext`, `book`, `chapter`, `verse`, `text`, `trailer`, `gloss`, `lemma` | Verse structure, Greek words, glosses, lemmas |
+| [CenterBLC/N1904](https://github.com/CenterBLC/N1904) v1.0.0 | `otype`, `oslots`, `otext`, `book`, `chapter`, `verse`, `text`, `trailer`, `gloss`, `lemma`, `morph` | Verse structure, Greek words, glosses, lemmas, Sandborg–Petersen morphology codes |
 | [Related-passage edge features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `simlex`, `simw2v`, `rarelemma`, `sharedphrase`, `simdomain`, `simwindow`, `bestcross`, `simbook` | Similarity links and scores; `simw2v` is pure Greek-lemma Word2Vec and experimental |
 | [Verse and cluster features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `keywords`, `clusterterms` | Key lemmas in each verse and characteristic lemmas of its cluster |
 | [N1904 Berean Bible feature](https://github.com/tonyjurg/N1904-Berean-Bible-Feature) | `bsbtext` | English verse text aligned to N1904 |
@@ -51,7 +51,7 @@ The bundled `otext.tf` omits text-format declarations for features the app does 
 - **Greek Word2Vec** selects the pure, experimental Greek-lemma embedding links. It can be combined with **Meaning domains** when you want Louw–Nida to influence the ranking separately.
 - Each score is scaled to its strongest link from the current verse before the chosen weights are applied. The result badges show the original feature values.
 - `simwindow` opens a five-verse passage. The book panel uses `simbook` and opens the first verse of another book.
-- N1904 word glosses sit beneath Greek words. The separate BSB line is the verse translation.
+- N1904 word glosses sit beneath Greek words. Hover over a Greek word to see its lemma and raw Sandborg–Petersen `morph` code on one line. Key lemmas add a second line explaining that they can be selected. The separate BSB line is the verse translation.
 - Greek words whose lemma is in `keywords` have a light dotted underline and can be clicked to find other verses where that lemma is a keyword. These links rank verses by the number of shared keywords. `clusterterms` appears in a muted line beneath the translation when available.
 
 The features are sparse and thresholded. A verse with no results under **All** may still have links under **Any**. If an optional feature file such as `clausepar.tf` is supplied, the app detects it and adds it to the controls.
