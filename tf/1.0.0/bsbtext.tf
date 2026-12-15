@@ -7,6 +7,10 @@
 @convertersource=https://github.com/tonyjurg/N1904-Berean-Bible-Feature
 @converterVersion=1.0
 @converters=Tony Jurg
+@coreData=N1904-TF
+@coreDataUrl=https://github.com/CenterBLC/N1904
+@coreDataVersion=1.0.0
+@conversionDateAndTime=2026-12-15T19:31:45Z
 @valueType=str
 @version=1.0.0
 
