@@ -1,3 +1,5 @@
+[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)   [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)]() [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)]() [![Online Tool](https://img.shields.io/badge/online%20tool-%F0%9F%95%B9-blueviolet)](https://tonyjurg.github.io/N1904-Passage-Navigator)   [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/tonyjurg/N1904-Passage-Navigator)
+
 # N1904 Passage Navigator
 
 This is an **experimental** local web app intended to explore similarities across the Nestle 1904 Greek New Testament. Select one or more similarity types, change their weights, and follow related verses or books. The current passage shows Greek text with word glosses and the Berean Standard Bible (BSB) translation. [How it works](about.html) explains the connections and scores.
