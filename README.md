@@ -38,11 +38,11 @@ Only the Text-Fabric files the app reads are bundled:
 | [CenterBLC/N1904](https://github.com/CenterBLC/N1904) v1.0.0 | `otype`, `oslots`, `otext`, `book`, `chapter`, `verse`, `text`, `trailer`, `gloss`, `lemma` | Verse structure, Greek words, glosses, lemmas |
 | [Related-passage edge features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `simlex`, `simw2v`, `rarelemma`, `sharedphrase`, `simdomain`, `simwindow`, `bestcross`, `simbook` | Similarity links and scores; `simw2v` is pure Greek-lemma Word2Vec and experimental |
 | [Verse and cluster features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `keywords`, `clusterterms` | Key lemmas in each verse and characteristic lemmas of its cluster |
-| [Berean Standard Bible](https://berean.bible/) | `bsbtext` | English verse translation |
+| [N1904 Berean Bible feature](https://github.com/tonyjurg/N1904-Berean-Bible-Feature) | `bsbtext` | English verse text aligned to N1904 |
 
-The BSB feature maps 7,940 of 7,944 N1904 verse nodes. The four unmatched references are `Mark 16:99`, `John 5:4`, `III_John 1:15`, and `Revelation 12:18`. The app shows a missing-text message for these rather than attaching a different verse. To rebuild the BSB feature from the publisher's plain-text download, run `python build_bsb_feature.py --refresh`.
+The BSB feature covers all 7,944 N1904 verse nodes. The [standalone generator](https://github.com/tonyjurg/N1904-Berean-Bible-Feature) documents four reference differences: Mark 16:99 and John 5:4 use wording from BSB publisher footnotes, while III John 1:15 and Revelation 12:18 use sentences that BSB includes in the preceding verse. The latter sentences are removed from those preceding nodes, so they appear only once. Build or refresh the feature in that repository, then copy its `tf/1.0.0/bsbtext.tf` here and run `python build_site.py`.
 
-The bundled `otext.tf` omits text-format declarations for features the app does not load; its section mapping remains unchanged. The N1904 files are redistributed under the upstream [MIT license](LICENSES/N1904-MIT.md). The similarity edges and app code follow [CC BY 4.0](LICENSE.md); the edge files also carry their own attribution headers. The [Berean Bible terms](https://berean.bible/terms.htm) dedicate the BSB text to the public domain, and the app displays the requested publisher attribution.
+The bundled `otext.tf` omits text-format declarations for features the app does not load; its section mapping remains unchanged. The N1904 files are redistributed under the upstream [MIT license](LICENSES/N1904-MIT.md). The app code follows the [MIT license](LICENSE.md); the similarity edges follow CC BY 4.0 and carry their own attribution headers. The [Berean Bible terms](https://berean.bible/terms.htm) dedicate the BSB text to the public domain, and the app displays the requested publisher attribution.
 
 ## Navigation
 

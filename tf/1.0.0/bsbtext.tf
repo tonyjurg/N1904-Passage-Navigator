@@ -1,9 +1,9 @@
 @node
 @author=Berean Bible Translation Committee
-@description=Berean Standard Bible verse text mapped to N1904 verse nodes
+@description=Berean Standard Bible verse text mapped to N1904 verse nodes; four documented textual and versification exceptions
 @license=Public Domain
 @licenseUrl=https://berean.bible/terms.htm
-@source=https://bereanbible.com/bsb.txt
+@source=https://bereanbible.com/bsb.txt and publisher footnotes listed in data/verse-exceptions.json
 @valueType=str
 @version=1.0.0
 
@@ -1748,6 +1748,7 @@
 384452	they will pick up snakes with their hands, and if they drink any deadly poison, it will not harm them; they will lay their hands on the sick, and they will be made well.”
 384453	After the Lord Jesus had spoken to them, He was taken up into heaven and sat down at the right hand of God.
 384454	And they went out and preached everywhere, and the Lord worked through them, confirming His word by the signs that accompanied it.
+384455	But they quickly reported all these instructions to Peter’s companions. Afterward, Jesus Himself, through them, sent out from east to west the sacred and imperishable proclamation of eternal salvation. Amen.
 384456	Many have undertaken to compose an account of the things that have been fulfilled among us,
 384457	just as they were handed down to us by the initial eyewitnesses and servants of the word.
 384458	Therefore, having carefully investigated everything from the beginning, it seemed good also to me to write an orderly account for you, most excellent Theophilus,
@@ -3066,6 +3067,7 @@
 385771	Some time later there was a feast of the Jews, and Jesus went up to Jerusalem.
 385772	Now there is in Jerusalem near the Sheep Gate a pool with five covered colonnades, which in Hebrew is called Bethesda.
 385773	On these walkways lay a great number of the sick, the blind, the lame, and the paralyzed.
+385774	For from time to time an angel descended into the pool and stirred the water. As soon as it was stirred, the first to enter the pool would be healed of his disease.
 385775	One man there had been an invalid for thirty-eight years.
 385776	When Jesus saw him lying there and realized that he had spent a long time in this condition, He asked him, “Do you want to get well?”
 385777	“Sir,” the invalid replied, “I have no one to help me into the pool when the water is stirred. While I am on my way, someone else goes in before me.”
@@ -7517,7 +7519,8 @@
 390223	Beloved, do not imitate what is evil, but what is good. The one who does good is of God; the one who does evil has not seen God.
 390224	Demetrius has received a good testimony from everyone, and from the truth itself. We also testify for him, and you know that our testimony is true.
 390225	I have many things to write to you, but I would prefer not to do so with pen and ink.
-390226	Instead, I hope to see you soon and speak with you face to face. Peace to you. The friends here send you greetings. Greet each of our friends there by name.
+390226	Instead, I hope to see you soon and speak with you face to face.
+390227	Peace to you. The friends here send you greetings. Greet each of our friends there by name.
 390228	Jude, a servant of Jesus Christ and a brother of James, To those who are called, loved by God the Father, and kept in Jesus Christ:
 390229	Mercy, peace, and love be multiplied to you.
 390230	Beloved, although I made every effort to write to you about the salvation we share, I felt it necessary to write and urge you to contend earnestly for the faith entrusted once for all to the saints.
@@ -7753,7 +7756,8 @@
 390460	But the woman was given two wings of a great eagle to fly from the presence of the serpent to her place in the wilderness, where she was nourished for a time, and times, and half a time.
 390461	Then from his mouth the serpent spewed water like a river to overtake the woman and sweep her away in the torrent.
 390462	But the earth helped the woman and opened its mouth to swallow up the river that the dragon had poured from his mouth.
-390463	And the dragon was enraged at the woman and went to make war with the rest of her children, who keep the commandments of God and hold to the testimony of Jesus. And the dragon stood on the shore of the sea.
+390463	And the dragon was enraged at the woman and went to make war with the rest of her children, who keep the commandments of God and hold to the testimony of Jesus.
+390464	And the dragon stood on the shore of the sea.
 390465	Then I saw a beast with ten horns and seven heads rising out of the sea. There were ten royal crowns on its horns and blasphemous names on its heads.
 390466	The beast I saw was like a leopard, with the feet of a bear and the mouth of a lion. And the dragon gave the beast his power and his throne and great authority.
 390467	One of the heads of the beast appeared to have been mortally wounded. But the mortal wound was healed, and the whole world marveled and followed the beast.
