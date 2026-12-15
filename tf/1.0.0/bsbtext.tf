@@ -4,6 +4,9 @@
 @license=Public Domain
 @licenseUrl=https://berean.bible/terms.htm
 @source=https://bereanbible.com/bsb.txt and publisher footnotes listed in data/verse-exceptions.json
+@convertersource=https://github.com/tonyjurg/N1904-Berean-Bible-Feature
+@converterVersion=1.0
+@converters=Tony Jurg
 @valueType=str
 @version=1.0.0
 
