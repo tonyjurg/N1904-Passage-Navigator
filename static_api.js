@@ -98,18 +98,41 @@
         values.get(key)[name] = raw;
       }
     }
+    const overlaps = new Map();
+    const scores = new Map();
+    for (const [node, rawValues] of values) {
+      const target = index.byNode.get(node);
+      if (!target) continue;
+      const score = selected.reduce((sum, name) => sum + (weights[name] ?? 1) * (maxima[name] ? (rawValues[name] || 0) / maxima[name] : 0), 0) / totalWeight;
+      scores.set(node, score);
+      const features = selected.filter(name => Object.hasOwn(rawValues, name));
+      const key = features.join('|');
+      if (!overlaps.has(key)) overlaps.set(key, {features, count: 0, sample: null, span: 1, score: -1, scoreSum: 0, position: Infinity});
+      const group = overlaps.get(key);
+      group.count++;
+      group.scoreSum += score;
+      if (score > group.score || (score === group.score && target.pos < group.position)) {
+        group.sample = target.entry.ref;
+        group.span = Object.hasOwn(rawValues, 'simwindow') ? 5 : 1;
+        group.score = score;
+        group.position = target.pos;
+      }
+    }
     const results = [];
     for (const [node, rawValues] of values) {
       if (mode === 'all' && Object.keys(rawValues).length !== selected.length) continue;
       const target = index.byNode.get(node);
       if (!target) continue;
-      const score = selected.reduce((sum, name) => sum + (weights[name] ?? 1) * (maxima[name] ? (rawValues[name] || 0) / maxima[name] : 0), 0) / totalWeight;
       results.push({ref: target.entry.ref, greek: target.entry.greek, bsb: target.entry.bsb,
-        score: Number(score.toFixed(4)), values: rawValues, position: target.pos});
+        score: Number(scores.get(node).toFixed(4)), values: rawValues, position: target.pos});
     }
     results.sort((a, b) => b.score - a.score || Object.keys(b.values).length - Object.keys(a.values).length || a.position - b.position);
     const limit = Math.min(Math.max(Number(query.get('limit') || 20), 1), 100);
-    return {total: results.length, results: results.slice(0, limit), maxima, selected, mode};
+    const groups = [...overlaps.values()].map(({features, count, sample, span, scoreSum}) =>
+      ({features, count, sample, span, avgBlend: Number((scoreSum / count).toFixed(4))}))
+      .sort((a, b) => b.count - a.count || a.features.join('|').localeCompare(b.features.join('|')));
+    return {total: results.length, results: results.slice(0, limit), maxima, selected, mode,
+      overlaps: groups, unionTotal: [...overlaps.values()].reduce((sum, group) => sum + group.count, 0)};
   };
   window.staticApi = async path => {
     const url = new URL(path, location.href);

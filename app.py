@@ -215,21 +215,39 @@ class Navigator:
         total_weight = sum(weights.get(name, 1.0) for name in selected)
         if total_weight <= 0:
             raise ValueError("At least one weight must be above zero")
+        overlaps = {}
+        scores = {}
+        for other, raw_values in values.items():
+            score = sum(weights.get(name, 1.0) * (raw_values.get(name, 0) / maxima[name] if maxima[name] else 0) for name in selected) / total_weight
+            scores[other] = score
+            key = tuple(name for name in selected if name in raw_values)
+            group = overlaps.setdefault(key, {"features": list(key), "count": 0, "sample": None, "span": 1, "_score": -1, "_scoreSum": 0, "_position": len(self.verses)})
+            group["count"] += 1
+            group["_scoreSum"] += score
+            if score > group["_score"] or (score == group["_score"] and self.verse_position[other] < group["_position"]):
+                group["sample"] = self.ref(other)
+                group["span"] = 5 if "simwindow" in raw_values else 1
+                group["_score"] = score
+                group["_position"] = self.verse_position[other]
         source_lemmas = {t["lemma"] for t in self.tokens(node) if t["lemma"]}
         results = []
         for other, raw_values in values.items():
             if mode == "all" and len(raw_values) != len(selected):
                 continue
-            score = sum(weights.get(name, 1.0) * (raw_values.get(name, 0) / maxima[name] if maxima[name] else 0) for name in selected) / total_weight
             target = self.passage(other)
             target_lemmas = {t["lemma"] for t in target["entries"][0]["tokens"] if t["lemma"]}
             results.append({"ref": target["ref"], "greek": target["entries"][0]["greek"],
                             "gloss": target["entries"][0]["gloss"],
                             "bsb": self.F.bsbtext.v(other) if self.bsb_feature else None,
-                            "score": round(score, 4),
+                            "score": round(scores[other], 4),
                             "values": raw_values, "sharedLemmas": sorted(source_lemmas & target_lemmas)})
         results.sort(key=lambda r: (-r["score"], -len(r["values"]), self.verse_position[r["ref"]["node"]]))
-        return {"total": len(results), "results": results[:limit], "maxima": maxima, "selected": selected, "mode": mode}
+        groups = [{**{k: v for k, v in group.items() if not k.startswith("_")},
+                   "avgBlend": round(group["_scoreSum"] / group["count"], 4)}
+                  for group in overlaps.values()]
+        groups.sort(key=lambda group: (-group["count"], group["features"]))
+        return {"total": len(results), "results": results[:limit], "maxima": maxima,
+                "selected": selected, "mode": mode, "overlaps": groups, "unionTotal": len(values)}
 
     def book_links(self, book: str) -> list[dict]:
         if "simbook" not in self.available:
