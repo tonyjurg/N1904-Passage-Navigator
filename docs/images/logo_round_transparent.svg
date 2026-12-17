@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="106" height="106" viewBox="0 0 106 106" role="img" aria-labelledby="title">
+  <title id="title">Passage Navigator logo</title>
+  
+  <circle cx="53" cy="53" r="41.75" fill="none" stroke="#C9B997" stroke-width="1.9"/>
+  <defs>
+    <path id="arm" d="M -1.05,0 L -1.05,-9.6
+      C -1.05,-12.1 -2.05,-14.05 -3.1,-15.65
+      C -4.05,-17.05 -4.3,-17.85 -4.3,-18.65
+      C -4.3,-20.95 -2.375,-22.3 0,-22.3
+      C 2.375,-22.3 4.3,-20.95 4.3,-18.65
+      C 4.3,-17.85 4.05,-17.05 3.1,-15.65
+      C 2.05,-14.05 1.05,-12.1 1.05,-9.6
+      L 1.05,0 Z"/>
+  </defs>
+  <g transform="translate(53 53)" fill="#E4C994">
+    <use xlink:href="#arm"/>
+    <use xlink:href="#arm" transform="rotate(90)"/>
+    <use xlink:href="#arm" transform="rotate(180)"/>
+    <use xlink:href="#arm" transform="rotate(270)"/>
+    <circle r="3.15"/>
+  </g>
+</svg>
