@@ -2,7 +2,7 @@
 (() => {
   const books = new Map();
   const getJson = async path => {
-    const response = await fetch(new URL(path, document.baseURI));
+    const response = await fetch(new URL(path, document.baseURI), {cache: 'no-store'});
     if (!response.ok) throw Error(`Could not load ${path} (${response.status})`);
     return response.json();
   };
