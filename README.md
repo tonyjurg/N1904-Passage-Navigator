@@ -2,7 +2,7 @@
 
 # N1904 Passage Navigator
 
-This is an **experimental** local web app intended to explore similarities across the Nestle 1904 Greek New Testament. Select one or more similarity types, change their weights, and follow related verses or books. The current passage shows Greek text with word glosses and the Berean Standard Bible (BSB) translation. [How it works](about.html) explains the connections and scores.
+This is an **experimental** tool for testing methods of identifying parallels within the Nestle 1904 Greek New Testament. Select one or more similarity types, change their weights, and follow suggested verses or books. A match is a lead to inspect in context, not proof of a parallel. The current passage shows Greek text with word glosses and the Berean Standard Bible (BSB) translation. [How it works](about.html) explains the connections and scores.
 
 ## Run
 
@@ -36,7 +36,7 @@ Only the Text-Fabric files the app reads are bundled:
 | Source | Files | Use |
 |---|---|---|
 | [CenterBLC/N1904](https://github.com/CenterBLC/N1904) v1.0.0 | `otype`, `oslots`, `otext`, `book`, `chapter`, `verse`, `text`, `trailer`, `gloss`, `lemma`, `morph` | Verse structure, Greek words, glosses, lemmas, Sandborg–Petersen morphology codes |
-| [Related-passage edge features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `simlex`, `simw2v`, `rarelemma`, `sharedphrase`, `simdomain`, `simwindow`, `bestcross`, `simbook` | Similarity links and scores; `simw2v` is pure Greek-lemma Word2Vec and experimental |
+| [Related-passage edge features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `simlex`, `simlev`, `simw2v`, `rarelemma`, `sharedphrase`, `simdomain`, `simwindow`, `bestcross`, `simbook` | Similarity links and scores; `simlev` combines TF-IDF with ordered-lemma Levenshtein similarity |
 | [Verse and cluster features](https://github.com/tonyjurg/tf-idf-extention-edge-features) v1.0.0 | `keywords`, `clusterterms` | Key lemmas in each verse and characteristic lemmas of its cluster |
 | [N1904 Berean Bible feature](https://github.com/tonyjurg/N1904-Berean-Bible-Feature) | `bsbtext` | English verse text aligned to N1904 |
 
@@ -48,6 +48,8 @@ The bundled `otext.tf` omits text-format declarations for features the app does 
 
 - Pick a book, chapter, and verse or use Previous/Next.
 - Select any combination of available verse features. **Any** ranks the union of their links; **All** requires every selected feature to link the two passages.
+- Each selector keeps its title and weight slider visible. Open its chevron for a short explanation and a link to the [full feature description](https://tonyjurg.github.io/tf-idf-extention-edge-features/features/simlev.html).
+- **Ordered lemma parallels** combines TF-IDF vocabulary similarity with the order of Greek lemmas. It is experimental; inspect the suggested passages in context.
 - **Greek Word2Vec** selects the pure, experimental Greek-lemma embedding links. It can be combined with **Meaning domains** when you want Louw–Nida to influence the ranking separately.
 - Each score is scaled to its strongest link from the current verse before the chosen weights are applied. The result badges show the original feature values.
 - `simwindow` opens a five-verse passage. The book panel uses `simbook` and opens the first verse of another book.

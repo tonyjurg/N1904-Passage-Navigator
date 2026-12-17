@@ -20,17 +20,19 @@ CORE_DEFAULT = HERE / "tf/1.0.0"
 EDGE_DEFAULT = HERE / "tf/1.0.0"
 BSB_FEATURE = HERE / "tf/1.0.0/bsbtext.tf"
 CORE_FILES = ("otype", "oslots", "otext", "book", "chapter", "verse", "text", "trailer", "gloss", "lemma", "morph")
-VERSE_EDGES = ("simlex", "simw2v", "rarelemma", "sharedphrase", "simdomain", "simwindow", "bestcross", "clausepar")
+VERSE_EDGES = ("simlex", "simlev", "simw2v", "rarelemma", "sharedphrase", "simdomain", "simwindow", "bestcross", "clausepar")
 NODE_FEATURES = ("keywords", "clusterterms")
+FEATURE_DOCS = "https://tonyjurg.github.io/tf-idf-extention-edge-features/features"
 EDGE_LABELS = {
-    "simlex": ("Shared vocabulary", "Similar verse lemma TF-IDF vectors"),
-    "simw2v": ("Greek Word2Vec", "Similar Greek-lemma context vectors (experimental)"),
-    "rarelemma": ("Rare lemmas", "Shared uncommon Greek lemmas"),
-    "sharedphrase": ("Shared phrases", "Shared ordered lemma sequences"),
-    "simdomain": ("Meaning domains", "Similar Louw-Nida semantic domains"),
-    "simwindow": ("Five-verse passages", "Similar five-verse windows; links mark the first verse"),
-    "bestcross": ("Best cross-book link", "Strongest verse in another book"),
-    "clausepar": ("Clause parallels", "Clauses with the same verb and a shared subject or object"),
+    "simlex": ("Shared vocabulary", "Compares verses by TF-IDF-weighted Greek lemmas. Word order is ignored."),
+    "simlev": ("Ordered lemma parallels", "Combines TF-IDF vocabulary similarity with Levenshtein similarity of ordered Greek lemmas. Experimental."),
+    "simw2v": ("Greek Word2Vec", "Compares Greek lemma contexts learned from N1904. Experimental: inspect each suggested parallel."),
+    "rarelemma": ("Rare lemmas", "Finds verses sharing uncommon Greek lemmas, with rarer lemmas contributing more."),
+    "sharedphrase": ("Shared phrases", "Finds ordered sequences of two or three content lemmas in both verses."),
+    "simdomain": ("Meaning domains", "Compares Louw-Nida meaning-domain profiles, which can connect different words."),
+    "simwindow": ("Five-verse passages", "Compares windows of five verses; each link marks a window's first verse."),
+    "bestcross": ("Best cross-book link", "Shows each verse's strongest TF-IDF match in another book."),
+    "clausepar": ("Clause parallels", "Finds clauses sharing a verb and a subject or object lemma."),
 }
 
 
@@ -244,7 +246,8 @@ class Navigator:
 
     def metadata(self) -> dict:
         return {"books": self.books, "verseFeatures": [
-            {"name": name, "label": EDGE_LABELS[name][0], "description": EDGE_LABELS[name][1]}
+            {"name": name, "label": EDGE_LABELS[name][0], "description": EDGE_LABELS[name][1],
+             "url": f"{FEATURE_DOCS}/{name}.html"}
             for name in VERSE_EDGES if name in self.available], "bookLinks": "simbook" in self.available}
 
 def handler_for(navigator: Navigator):
