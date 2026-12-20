@@ -281,10 +281,11 @@ def handler_for(navigator: Navigator):
 
         def do_GET(self):
             parsed = urlparse(self.path)
-            if parsed.path in ("/", "/about"):
-                data = (HERE / ("about.html" if parsed.path == "/about" else "index.html")).read_bytes()
+            if parsed.path in ("/", "/about", "/logo.svg"):
+                filename = {"/": "index.html", "/about": "about.html", "/logo.svg": "logo.svg"}[parsed.path]
+                data = (HERE / filename).read_bytes()
                 self.send_response(HTTPStatus.OK)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Type", "image/svg+xml" if parsed.path == "/logo.svg" else "text/html; charset=utf-8")
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
                 self.wfile.write(data)

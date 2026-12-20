@@ -33,6 +33,7 @@ def build() -> None:
     (OUTPUT / "index.html").write_text(html, encoding="utf-8")
     about = (HERE / "about.html").read_text(encoding="utf-8").replace('href="/"', 'href="./"')
     (OUTPUT / "about.html").write_text(about, encoding="utf-8")
+    (OUTPUT / "logo.svg").write_bytes((HERE / "logo.svg").read_bytes())
     (OUTPUT / "static_api.js").write_bytes(api_bytes)
     (OUTPUT / ".nojekyll").touch()
 
